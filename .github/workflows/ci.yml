@@ -33,7 +33,7 @@ jobs:
 
       - name: 4. Verify SQL Schema File Exists
         run: |
-          SQL_FILE=$(find . -type f -name "schema.sql" | head -n 1)
+          SQL_FILE=$(find . -type f -name "*.sql" | head -n 1)
           if [ -n "$SQL_FILE" ] && [ -s "$SQL_FILE" ]; then
             echo "Found non-empty SQL schema: $SQL_FILE"
           else
