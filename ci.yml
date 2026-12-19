@@ -1,0 +1,42 @@
+name: Web 4 Repository CI Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-php-and-sql:
+    name: Validate PHP Syntax & SQL Schema
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql, mbstring
+
+      - name: 3. Lint All PHP Files
+        run: |
+          echo "Checking syntax of all PHP files..."
+          PHP_FILES=$(find . -type f -name "*.php" -not -path "./vendor/*")
+          if [ -z "$PHP_FILES" ]; then
+            echo "No PHP files found."
+            exit 0
+          fi
+          find . -type f -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
+
+      - name: 4. Verify SQL Schema File Exists
+        run: |
+          SQL_FILE=$(find . -type f -name "schema.sql" | head -n 1)
+          if [ -n "$SQL_FILE" ] && [ -s "$SQL_FILE" ]; then
+            echo "Found non-empty SQL schema: $SQL_FILE"
+          else
+            echo "Warning: schema.sql not found or empty."
+            exit 1
+          fi
