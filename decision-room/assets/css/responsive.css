@@ -1,0 +1,91 @@
+/* ============================================================================
+ * DECISION ROOM — Responsive Breakpoints (Tablet & Mobile)
+ * ============================================================================ */
+
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .app-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    [dir="rtl"] .app-sidebar {
+        left: auto;
+        right: 0;
+        transform: translateX(100%);
+        box-shadow: -12px 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    [dir="rtl"] .app-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.is-open {
+        display: block;
+    }
+
+    .app-topbar {
+        padding: 0.85rem 1rem;
+    }
+
+    .app-content {
+        padding: 1.15rem 1rem;
+    }
+
+    .builder-stepper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sticky-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 3.5rem 0 2.75rem;
+    }
+
+    .hero-metrics {
+        gap: 1.25rem;
+    }
+
+    .section-block {
+        padding: 3rem 0;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
+
+    .winner-score-box {
+        width: 100%;
+    }
+
+    .chart-wrap {
+        height: 250px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .builder-stepper {
+        grid-template-columns: 1fr;
+    }
+
+    .rating-cell {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+
+    .dr-input-compact {
+        width: 100%;
+    }
+}
